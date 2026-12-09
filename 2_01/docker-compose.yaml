@@ -1,0 +1,9 @@
+services:
+  simple-web-service:
+    image: devopsdockeruh/simple-web-service:ubuntu
+    build: .
+    volumes: 
+        - type: bind
+          source: ./log.txt
+          target: /usr/src/app/text.log
+    container_name: simple-web-service
