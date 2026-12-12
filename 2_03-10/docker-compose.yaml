@@ -12,14 +12,15 @@ services:
         REQUEST_ORIGIN: http://localhost:5001
         REDIS_HOST: redis
         POSTGRES_HOST: db
-        POSTGRES_USER: postgres
-        POSTGRES_PASSWORD: example
-        POSTGRES_DATABASE: postgres
-
 
   db:
     image: postgres:18
     restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DATABASE: postgres
+
 
   redis:
     image: redis
