@@ -20,7 +20,8 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: example
       POSTGRES_DATABASE: postgres
-
+    volumes:
+      - ./database:/var/lib/postgresql
 
   redis:
     image: redis
