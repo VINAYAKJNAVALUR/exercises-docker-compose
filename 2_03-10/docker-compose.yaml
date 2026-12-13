@@ -1,13 +1,9 @@
 services:
   frontend: 
     image: vinayakjnavalur/frontend
-    ports: 
-       - "5001:5001"
 
   backend:
     image: vinayakjnavalur/backend
-    ports: 
-       - "8080:8080"
     environment: 
         REQUEST_ORIGIN: http://localhost:8000
         REDIS_HOST: redis
@@ -30,7 +26,7 @@ services:
       - ./database:/var/lib/postgresql
 
 
-  web:
+  nginx:
     image: nginx
     ports:
       - 8000:80
